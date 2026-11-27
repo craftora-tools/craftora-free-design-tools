@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="google-site-verification" content="TycgHNzixgABjgtVLK8spA7vQHwX3iicF9TsTIh4y-Y" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Craftora — Free Online Design Tool | Logo Maker, Poster Maker, Photo Editor &amp; Templates</title>
+    <meta name="description" content="Craftora is a free online design tool. Create stunning logos, posters, Instagram posts, stories, presentations, resumes, flyers, business cards and YouTube thumbnails with free templates, an easy drag-and-drop editor, photo editor and design tools. No design skills needed — start designing for free." />
+    <meta name="keywords" content="free design tool, online logo maker, free logo maker, poster maker, instagram post maker, photo editor online, free templates, presentation maker, resume builder, flyer maker, business card maker, youtube thumbnail maker, graphic design online, drag and drop editor, social media design, banner maker, invitation maker, design templates free" />
+    <meta property="og:title" content="Craftora — Free Online Design Tool | Logo Maker, Poster Maker & Photo Editor" />
+    <meta property="og:description" content="Design anything for free: logos, posters, Instagram posts, presentations, resumes and more. Thousands of ideas, one easy drag-and-drop editor." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Montserrat:wght@500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f2f3fa; --surface:#ffffff; --surface-2:#eceef8; --surface-3:#e2e4f2;
+        --ink:#10101c; --ink-2:#3c3c50; --muted:#63637a; --line:#dfe1ef;
+        --coral:#FF6B4A; --navy:#2E3A59; --amber:#FFB020;
+        --grad:linear-gradient(92deg,#FF6B4A 0%,#FFB020 48%,#2E3A59 100%);
+        --grad-soft:linear-gradient(120deg,rgba(255,107,74,.14),rgba(46,58,89,.14));
+        --workspace:#dcdcea; --panel:#ffffff;
+        --shadow:0 10px 30px rgba(28,20,80,.10);
+        --shadow-lg:0 24px 60px rgba(28,20,80,.18);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0e0e16; --surface:#191924; --surface-2:#212130; --surface-3:#2a2a3c;
+          --ink:#f4f4fa; --ink-2:#cfcfe0; --muted:#9a9ab0; --line:#2c2c40;
+          --workspace:#262633; --panel:#1b1b28;
+          --shadow:0 10px 30px rgba(0,0,0,.45);
+          --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+      button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      button{font-family:inherit;cursor:pointer}
+      a{color:inherit}
+      img{max-width:100%}
+      ::selection{background:rgba(46,58,89,.28)}
+
+      /* ---------- Header ---------- */
+      header.topbar{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:10px 20px}
+      .logo{font-size:30px;font-weight:800;letter-spacing:-1px;text-decoration:none;line-height:1}
+      .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .logo small{display:block;font-size:9.5px;font-weight:600;letter-spacing:2.5px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:2px}
+      nav.mainnav{display:flex;gap:4px;margin-left:6px}
+      nav.mainnav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink-2);padding:9px 13px;border-radius:9px;min-height:36px;display:inline-flex;align-items:center}
+      nav.mainnav a:hover{background:var(--surface-2);color:var(--ink)}
+      .top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:10px;padding:10px 20px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .12s ease, box-shadow .12s ease;min-height:42px}
+      .btn:active{transform:scale(.97)}
+      .btn-grad{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(109,64,232,.35)}
+      .btn-grad:hover{box-shadow:0 10px 24px rgba(109,64,232,.45)}
+      .btn-ghost{background:var(--surface-2);color:var(--ink)}
+      .btn-ghost:hover{background:var(--surface-3)}
+      .btn-white{background:#fff;color:#5a21c9}
+      @media (max-width:900px){ nav.mainnav{display:none} .logo{font-size:26px} header.topbar{padding:8px 14px;gap:10px} }
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;overflow:hidden;background:var(--surface);border-bottom:1px solid var(--line)}
+      .hero-inner{max-width:1180px;margin:0 auto;padding:56px 20px 46px;text-align:center;position:relative;z-index:2}
+      .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;letter-spacing:-1.5px;line-height:1.08;margin:0 0 14px}
+      .hero h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .hero p.sub{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:720px;margin:0 auto 26px;line-height:1.55}
+      .searchbar{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:var(--shadow)}
+      .searchbar svg{flex:none}
+      .searchbar input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:16px;color:var(--ink);min-width:0}
+      .searchbar input::placeholder{color:var(--muted)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+      .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:500;min-height:36px}
+      .chip:hover{border-color:var(--amber);color:var(--amber)}
+      .hero-blobs{position:absolute;inset:0;z-index:1;pointer-events:none}
+      .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+      .blob.b1{width:420px;height:420px;background:#FF6B4A;top:-160px;left:-120px}
+      .blob.b2{width:460px;height:460px;background:#2E3A59;bottom:-220px;right:-120px}
+      .blob.b3{width:260px;height:260px;background:#ff7ac6;top:30%;left:56%;opacity:.28}
+      @media (prefers-color-scheme: dark){ .blob{opacity:.28} }
+
+      /* ---------- Sections ---------- */
+      section.block{max-width:1180px;margin:0 auto;padding:52px 20px 8px}
+      section.block > h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.6px;margin:0 0 6px}
+      section.block > p.lede{color:var(--muted);font-size:16px;margin:0 0 26px;max-width:760px;line-height:1.55}
+
+      .type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+      .type-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:transform .14s ease, box-shadow .14s ease;min-height:44px}
+      .type-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+      .type-thumb{height:86px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;text-align:center;padding:8px;line-height:1.3}
+      .type-card b{font-size:14.5px;font-weight:600}
+      .type-card small{color:var(--muted);font-size:12px}
+      .type-card.hidden{display:none}
+
+      /* ---------- Editor ---------- */
+      .editor-shell{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
+      .editor-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+      .editor-top .doc-name{border:1px solid transparent;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:7px 10px;border-radius:8px;min-width:0;flex:0 1 230px}
+      .editor-top .doc-name:hover,.editor-top .doc-name:focus{border-color:var(--line);background:var(--surface-2);outline:none}
+      .editor-top select{font-family:inherit;font-size:14px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+      .editor-top .spacer{flex:1}
+      .editor-main{display:grid;grid-template-columns:64px 218px 1fr 236px;min-height:560px}
+      .rail{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;padding:10px 6px;gap:4px}
+      .rail button{background:transparent;border:none;border-radius:10px;padding:9px 2px;font-size:10.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px;min-height:52px}
+      .rail button svg{width:21px;height:21px}
+      .rail button.active{background:var(--grad-soft);color:var(--amber)}
+      .sidepanel{background:var(--panel);border-right:1px solid var(--line);padding:14px;overflow-y:auto;max-height:640px}
+      .sidepanel h4{margin:2px 0 10px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+      .pane{display:none}.pane.show{display:block}
+      .tpl-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+      .tpl-mini{border:1px solid var(--line);border-radius:9px;height:74px;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;line-height:1.3;cursor:pointer}
+      .tpl-mini:hover{outline:2px solid var(--amber)}
+      .add-text{width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px;color:var(--ink)}
+      .add-text:hover{border-color:var(--amber)}
+      .shape-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .shape-btn{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 4px;display:flex;align-items:center;justify-content:center;min-height:46px}
+      .shape-btn:hover{border-color:var(--amber)}
+      .shape-btn svg{width:24px;height:24px}
+      .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:12px}
+      .swatch{height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.12);cursor:pointer;padding:0;min-height:34px}
+      .swatch:hover{outline:2px solid var(--amber)}
+      .grad-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .grad-mini{height:40px;border-radius:8px;border:1px solid rgba(0,0,0,.1);cursor:pointer;min-height:40px}
+      .grad-mini:hover{outline:2px solid var(--amber)}
+      .field{margin-bottom:12px}
+      .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+      .field input[type="text"],.field textarea,.field select{width:100%;font-family:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+      .field input[type="color"]{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:3px;cursor:pointer}
+      .field input[type="range"]{width:100%;accent-color:var(--amber)}
+      .upload-btn{display:block;text-align:center;background:var(--grad);color:#fff;font-weight:600;border-radius:10px;padding:12px;cursor:pointer;font-size:14px}
+      .layer-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:7px;font-size:13px;color:var(--ink)}
+      .layer-item.sel{border-color:var(--amber);background:var(--grad-soft)}
+      .layer-item .dot{width:10px;height:10px;border-radius:3px;flex:none}
+      .workspace{background:var(--workspace);display:flex;align-items:center;justify-content:center;padding:26px;overflow:auto}
+      .canvas-wrap{box-shadow:0 18px 50px rgba(10,10,40,.28);line-height:0;max-width:100%}
+      canvas#stage{max-width:100%;height:auto;display:block;touch-action:none;cursor:grab;background:#fff}
+      canvas#stage:active{cursor:grabbing}
+      .props{background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow-y:auto;max-height:640px}
+      .props h4{margin:2px 0 10px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+      .props .empty-note{color:var(--muted);font-size:13.5px;line-height:1.55}
+      .prop-row{display:flex;gap:8px}
+      .prop-row .btn{flex:1;padding:9px 6px;font-size:13px}
+      .mini-btn{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;flex:1;min-height:38px}
+      .mini-btn:hover{border-color:var(--amber)}
+      .mini-btn.danger:hover{border-color:#e5484d;color:#e5484d}
+      .toggle-bold.active{background:var(--amber);color:#fff;border-color:var(--amber)}
+      @media (max-width:1080px){
+        .editor-main{grid-template-columns:64px 1fr;grid-template-rows:auto auto auto}
+        .sidepanel{grid-column:2;max-height:300px;border-right:none;border-bottom:1px solid var(--line)}
+        .workspace{grid-column:1 / -1;order:3}
+        .props{grid-column:1 / -1;order:4;border-left:none;border-top:1px solid var(--line);max-height:none}
+        .rail{grid-row:1 / span 2}
+      }
+
+      /* ---------- Templates gallery ---------- */
+      .tpl-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+      .tpl-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);text-align:left;padding:0;transition:transform .14s ease, box-shadow .14s ease}
+      .tpl-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+      .tpl-art{height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;gap:4px}
+      .tpl-art .t-big{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+      .tpl-art .t-small{font-size:12.5px;font-weight:500;opacity:.92}
+      .tpl-meta{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .tpl-meta b{font-size:14px}
+      .tpl-meta small{color:var(--muted);font-size:12px;display:block}
+      .tpl-meta .use{font-size:12.5px;font-weight:700;color:var(--amber);white-space:nowrap}
+
+      /* ---------- Tool sections (logo / photo / colors) ---------- */
+      .tool-shell{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:start}
+      .tool-shell h3{margin:0 0 4px;font-size:20px;font-weight:700}
+      .tool-shell .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+      .preview-box{background:var(--workspace);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:22px;min-height:300px}
+      .preview-box canvas{max-width:100%;height:auto;box-shadow:0 14px 40px rgba(10,10,40,.25)}
+      .icon-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      .icon-choice{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-size:11px;font-weight:600;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:52px}
+      .icon-choice svg{width:22px;height:22px}
+      .icon-choice.active{border-color:var(--amber);background:var(--grad-soft);color:var(--amber)}
+      .theme-row{display:flex;gap:8px;flex-wrap:wrap}
+      .theme-dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;min-height:40px}
+      .theme-dot.active{border-color:var(--amber);transform:scale(1.1)}
+      .filter-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+      .filter-presets .mini-btn{flex:0 1 auto;padding:8px 14px}
+      .palette-row{display:flex;gap:10px;flex-wrap:wrap}
+      .pal-swatch{flex:1 1 100px;height:120px;border-radius:12px;border:1px solid rgba(0,0,0,.1);cursor:pointer;position:relative;padding:0;min-height:120px}
+      .pal-swatch span{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);color:#14141f;font-size:12.5px;font-weight:700;padding:6px 4px;border-radius:0 0 11px 11px;text-align:center}
+      @media (max-width:900px){ .tool-shell{grid-template-columns:1fr} }
+
+      /* ---------- Features / keywords / FAQ ---------- */
+      .feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+      .feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      .feat .f-ico{width:44px;height:44px;border-radius:12px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+      .feat .f-ico svg{width:23px;height:23px;color:var(--amber)}
+      .feat b{font-size:15.5px;display:block;margin-bottom:5px}
+      .feat p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+      .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+      .tag-cloud a{text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:500;color:var(--ink-2);min-height:36px;display:inline-flex;align-items:center}
+      .tag-cloud a:hover{border-color:var(--amber);color:var(--amber)}
+      details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}
+      details.faq summary{font-weight:600;font-size:15.5px;padding:13px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+      details.faq summary::-webkit-details-marker{display:none}
+      details.faq summary::after{content:"+";font-size:22px;color:var(--amber);font-weight:400}
+      details.faq[open ] summary::after{content:"–"}
+      details.faq p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0 0 16px}
+
+      /* ---------- CTA + footer ---------- */
+      .cta{margin:56px auto 0;max-width:1180px;padding:0 20px}
+      .cta-inner{background:var(--grad);border-radius:20px;padding:44px 26px;text-align:center;color:#fff}
+      .cta-inner h2{margin:0 0 8px;font-size:clamp(24px,3.6vw,36px);font-weight:800;letter-spacing:-.6px}
+      .cta-inner p{margin:0 auto 22px;max-width:560px;opacity:.94;font-size:16px;line-height:1.55}
+      footer.site{margin-top:56px;background:var(--surface);border-top:1px solid var(--line)}
+      .foot-grid{max-width:1180px;margin:0 auto;padding:40px 20px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px}
+      .foot-grid h5{margin:0 0 12px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+      .foot-grid ul{list-style:none;margin:0;padding:0}
+      .foot-grid li{margin-bottom:4px}
+      .foot-grid a{text-decoration:none;font-size:13.5px;color:var(--ink-2);display:inline-block;padding:5px 0;min-height:32px}
+      .foot-grid a:hover{color:var(--amber)}
+      .foot-base{max-width:1180px;margin:0 auto;padding:18px 20px 30px;border-top:1px solid var(--line);margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:var(--muted);font-size:13px}
+
+      .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#14141f;color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s ease;z-index:200;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center}
+      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="topbar">
+      <a class="logo" href="#top" aria-label="Craftora home"><span>Craftora</span><small>FREE DESIGN TOOLS</small></a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="#editor">Design Editor</a>
+        <a href="#templates">Templates</a>
+        <a href="#logo-maker">Logo Maker</a>
+        <a href="#photo-editor">Photo Editor</a>
+        <a href="#color-tools">Colors</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn btn-ghost" href="#logo-maker">Make a logo</a>
+        <a class="btn btn-grad" href="#editor">Create a design</a>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <div class="hero" id="top">
+      <div class="hero-blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+      <div class="hero-inner">
+        <h1>What will you <span class="grad-text">design</span> today?</h1>
+        <p class="sub">Craftora is the free online design tool for everyone. Make logos, posters, Instagram posts, presentations, resumes and more with an easy drag-and-drop editor — no design skills, no downloads, no cost.</p>
+        <form class="searchbar" id="searchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E3A59" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="searchInput" type="search" placeholder="Try &quot;logo&quot;, &quot;poster&quot;, &quot;Instagram post&quot;, &quot;resume&quot;…" aria-label="Search designs and templates" />
+          <button class="btn btn-grad" type="submit">Search</button>
+        </form>
+        <div class="chips" aria-label="Popular searches">
+          <button class="chip" data-search="logo">Logo maker</button>
+          <button class="chip" data-search="instagram">Instagram post</button>
+          <button class="chip" data-search="poster">Poster maker</button>
+          <button class="chip" data-search="resume">Resume builder</button>
+          <button class="chip" data-search="thumbnail">YouTube thumbnail</button>
+          <button class="chip" data-search="presentation">Presentation</button>
+          <button class="chip" data-search="flyer">Flyer maker</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= DESIGN TYPES ================= -->
+    <section class="block" id="create">
+      <h2>Create a design</h2>
+      <p class="lede">Pick a size to open it in the editor with a ready-made starter design. Every size is free, and you can change everything — text, colors, shapes, photos and backgrounds.</p>
+      <div class="type-grid" id="typeGrid"></div>
+    </section>
+
+    <!-- ================= EDITOR ================= -->
+    <section class="block" id="editor">
+      <h2>Free drag-and-drop design editor</h2>
+      <p class="lede">Click any element on the canvas to select it, drag it to move it, then style it from the panel on the right. Add text, shapes and your own photos — then download your design as a PNG, free.</p>
+      <div class="editor-shell">
+        <div class="editor-top">
+          <input class="doc-name" id="docName" value="Untitled design" aria-label="Design name" />
+          <select id="sizeSelect" aria-label="Canvas size"></select>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Clear canvas</button>
+          <button class="btn btn-grad" id="downloadBtn" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            Download PNG
+          </button>
+        </div>
+        <div class="editor-main">
+          <div class="rail" role="tablist" aria-label="Editor tools">
+            <button type="button" class="active" data-pane="templates" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+              Templates
+            </button>
+            <button type="button" data-pane="text" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16m-3 0h6"/></svg>
+              Text
+            </button>
+            <button type="button" data-pane="elements" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3-1.3-6.2L.4 9.5l6.3-.7z" transform="scale(.92) translate(1 1)"/></svg>
+              Elements
+            </button>
+            <button type="button" data-pane="background" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>
+              Backgr.
+            </button>
+            <button type="button" data-pane="uploads" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M4 20h16"/></svg>
+              Uploads
+            </button>
+            <button type="button" data-pane="layers" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+              Layers
+            </button>
+          </div>
+
+          <div class="sidepanel">
+            <div class="pane show" id="pane-templates">
+              <h4>Templates</h4>
+              <div class="tpl-list" id="tplList"></div>
+            </div>
+            <div class="pane" id="pane-text">
+              <h4>Add text</h4>
+              <button class="add-text" data-addtext="heading" style="font-size:21px;font-weight:800">Add a heading</button>
+              <button class="add-text" data-addtext="subheading" style="font-size:16px;font-weight:600">Add a subheading</button>
+              <button class="add-text" data-addtext="body" style="font-size:13.5px">Add a little bit of body text</button>
+              <h4 style="margin-top:18px">Popular text styles</h4>
+              <button class="add-text" data-addtext="sale" style="font-weight:900;color:#e5484d;letter-spacing:1px">BIG SALE STYLE</button>
+              <button class="add-text" data-addtext="script" style="font-family:'Dancing Script',cursive;font-size:20px;color:#2E3A59">Lovely script style</button>
+              <button class="add-text" data-addtext="serif" style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px">Elegant serif style</button>
+            </div>
+            <div class="pane" id="pane-elements">
+              <h4>Shapes &amp; elements</h4>
+              <div class="shape-grid" id="shapeGrid"></div>
+              <p class="hint" style="color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:12px">Tip: frames, badges and shapes are the fastest way to make a design look professional. Add one, then change its color on the right.</p>
+            </div>
+            <div class="pane" id="pane-background">
+              <h4>Background color</h4>
+              <div class="swatches" id="bgSwatches"></div>
+              <div class="field"><label for="bgColor">Custom color</label><input type="color" id="bgColor" value="#ffffff" /></div>
+              <h4 style="margin-top:16px">Gradients</h4>
+              <div class="grad-list" id="gradList"></div>
+            </div>
+            <div class="pane" id="pane-uploads">
+              <h4>Uploads</h4>
+              <label class="upload-btn" for="imgUpload">Upload a photo</label>
+              <input type="file" id="imgUpload" accept="image/*" hidden />
+              <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:12px">Your photo is added to the canvas straight away. Drag it into place, resize it from the panel on the right. Photos stay on your device — nothing is uploaded to a server.</p>
+            </div>
+            <div class="pane" id="pane-layers">
+              <h4>Layers</h4>
+              <div id="layerList"></div>
+            </div>
+          </div>
+
+          <div class="workspace">
+            <div class="canvas-wrap"><canvas id="stage" width="1080" height="1080"></canvas></div>
+          </div>
+
+          <div class="props" id="propsPanel">
+            <h4>Properties</h4>
+            <div id="propsBody"><p class="empty-note">Select an element on the canvas to edit it here — or add text, shapes and photos from the left panel.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEMPLATES GALLERY ================= -->
+    <section class="block" id="templates">
+      <h2>Free design templates</h2>
+      <p class="lede">Start from a ready-made template and make it yours in seconds. Posters, sales, birthdays, business promos, quotes, events and more — every template is free to use and fully editable.</p>
+      <div class="tpl-gallery" id="tplGallery"></div>
+    </section>
+
+    <!-- ================= LOGO MAKER ================= -->
+    <section class="block" id="logo-maker">
+      <h2>Free logo maker</h2>
+      <p class="lede">Create a professional logo for your business, brand, YouTube channel or shop in under a minute. Type your name, pick an icon and a color theme, and download your logo as a PNG — free, no sign-up.</p>
+      <div class="tool-shell">
+        <div>
+          <h3>Design your logo</h3>
+          <p class="hint">Everything updates live as you type.</p>
+          <div class="field"><label for="logoName">Brand name</label><input type="text" id="logoName" value="Bloom Bakery" maxlength="26" /></div>
+          <div class="field"><label for="logoTag">Tagline (optional)</label><input type="text" id="logoTag" value="Fresh • Sweet • Daily" maxlength="40" /></div>
+          <div class="field"><label>Icon</label><div class="icon-choices" id="iconChoices"></div></div>
+          <div class="field"><label>Color theme</label><div class="theme-row" id="logoThemes"></div></div>
+          <div class="field"><label for="logoFont">Font style</label>
+            <select id="logoFont">
+              <option value="Poppins">Modern bold (Poppins)</option>
+              <option value="Playfair Display">Elegant serif</option>
+              <option value="Montserrat">Strong &amp; clean</option>
+              <option value="Dancing Script">Friendly script</option>
+              <option value="Bebas Neue">Tall &amp; bold</option>
+            </select>
+          </div>
+          <div class="field"><label for="logoLayout">Layout</label>
+            <select id="logoLayout">
+              <option value="stacked">Icon on top</option>
+              <option value="left">Icon on the left</option>
+              <option value="badge">Round badge</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <button class="btn btn-ghost" id="logoRandom" type="button">Surprise me</button>
+            <button class="btn btn-grad" id="logoDownload" type="button">Download logo</button>
+          </div>
+        </div>
+        <div class="preview-box"><canvas id="logoCanvas" width="880" height="880"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ================= PHOTO EDITOR ================= -->
+    <section class="block" id="photo-editor">
+      <h2>Free online photo editor</h2>
+      <p class="lede">Edit photos right in your browser: adjust brightness, contrast, saturation and more, or apply one-tap filters like Vivid, Warm, Mono and Vintage. Then download your edited photo — free.</p>
+      <div class="tool-shell">
+        <div>
+          <h3>Edit your photo</h3>
+          <p class="hint">Start by uploading a photo. It never leaves your device.</p>
+          <label class="upload-btn" for="photoUpload">Upload a photo</label>
+          <input type="file" id="photoUpload" accept="image/*" hidden />
+          <div style="height:14px"></div>
+          <div class="filter-presets" id="filterPresets">
+            <button class="mini-btn" data-filter="normal" type="button">Normal</button>
+            <button class="mini-btn" data-filter="vivid" type="button">Vivid</button>
+            <button class="mini-btn" data-filter="warm" type="button">Warm</button>
+            <button class="mini-btn" data-filter="cool" type="button">Cool</button>
+            <button class="mini-btn" data-filter="mono" type="button">Mono</button>
+            <button class="mini-btn" data-filter="vintage" type="button">Vintage</button>
+          </div>
+          <div class="field"><label>Brightness <span id="vBright">100%</span></label><input type="range" id="fBright" min="40" max="180" value="100" /></div>
+          <div class="field"><label>Contrast <span id="vContrast">100%</span></label><input type="range" id="fContrast" min="40" max="180" value="100" /></div>
+          <div class="field"><label>Saturation <span id="vSat">100%</span></label><input type="range" id="fSat" min="0" max="220" value="100" /></div>
+          <div class="field"><label>Grayscale <span id="vGray">0%</span></label><input type="range" id="fGray" min="0" max="100" value="0" /></div>
+          <div class="field"><label>Sepia <span id="vSepia">0%</span></label><input type="range" id="fSepia" min="0" max="100" value="0" /></div>
+          <div class="field"><label>Blur <span id="vBlur">0px</span></label><input type="range" id="fBlur" min="0" max="8" value="0" /></div>
+          <button class="btn btn-grad" id="photoDownload" type="button" style="width:100%">Download edited photo</button>
+        </div>
+        <div class="preview-box"><canvas id="photoCanvas" width="880" height="620"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ================= COLOR TOOLS ================= -->
+    <section class="block" id="color-tools">
+      <h2>Color palette generator</h2>
+      <p class="lede">Stuck on colors? Generate a beautiful palette for your logo, poster or brand, then tap any color to copy its hex code. Great design starts with great colors.</p>
+      <div class="tool-shell" style="grid-template-columns:1fr">
+        <div>
+          <div class="palette-row" id="paletteRow"></div>
+          <div style="height:16px"></div>
+          <div class="prop-row" style="max-width:420px">
+            <button class="btn btn-grad" id="paletteBtn" type="button">Generate new palette</button>
+            <button class="btn btn-ghost" id="paletteCopy" type="button">Copy all hex codes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="block" id="features">
+      <h2>Why design with Craftora?</h2>
+      <p class="lede">Everything you need to design like a pro — free tools, free templates and an editor so simple that anyone can make something beautiful.</p>
+      <div class="feat-grid">
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div><b>100% free design tools</b><p>Logo maker, poster maker, photo editor, presentation maker and more — every tool on Craftora is free to use, with no hidden paywall on the essentials.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><b>Ready-made templates</b><p>Start from professionally styled templates for sales, birthdays, business, social media and events — then change the words, colors and photos to make them yours.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg></div><b>Drag &amp; drop editor</b><p>Click, drag, done. Move text, shapes, frames and photos exactly where you want them, with the right size for Instagram, YouTube, print and more built in.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5.5 3 3L17 11l3 3.5"/></svg></div><b>Photo editor built in</b><p>Fix and style your photos without leaving the page — brightness, contrast, saturation and one-tap filters, all processed privately on your own device.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg></div><b>Instant PNG downloads</b><p>Download crisp, high-resolution PNG files of your designs and logos, ready to post, print or share anywhere.</p></div>
+        <div class="feat"><div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg></div><b>Works on any device</b><p>Craftora runs in your browser on phone, tablet and computer. Your photos never leave your device, so your work stays private.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= TRENDING SEARCHES ================= -->
+    <section class="block" id="trending">
+      <h2>Popular design ideas &amp; categories</h2>
+      <p class="lede">Ideas to get you started — tap a topic to jump to the right tool.</p>
+      <div class="tag-cloud">
+        <a href="#logo-maker">#LogoMaker</a><a href="#editor">#PosterMaker</a><a href="#editor">#InstagramPost</a><a href="#photo-editor">#PhotoEditor</a><a href="#templates">#FreeTemplates</a><a href="#editor">#ResumeBuilder</a><a href="#editor">#YouTubeThumbnail</a><a href="#editor">#BusinessCard</a><a href="#editor">#FlyerDesign</a><a href="#editor">#BirthdayInvitation</a><a href="#editor">#PresentationMaker</a><a href="#color-tools">#ColorPalette</a><a href="#editor">#SocialMediaDesign</a><a href="#logo-maker">#LogoDesign</a><a href="#editor">#BannerMaker</a><a href="#editor">#QuotePoster</a><a href="#editor">#MenuDesign</a><a href="#editor">#FacebookCover</a><a href="#editor">#InstagramStory</a><a href="#editor">#GraphicDesign</a><a href="#editor">#FreeDesignTool</a><a href="#templates">#SalePoster</a><a href="#logo-maker">#BrandLogo</a><a href="#photo-editor">#PhotoFilters</a>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="block" id="faq">
+      <h2>Frequently asked questions</h2>
+      <p class="lede">Quick answers about designing for free with Craftora.</p>
+      <details class="faq"><summary>Is Craftora really free?</summary><p>Yes. The design editor, logo maker, photo editor, templates and color tools on this page are free to use, and you can download your finished designs as PNG files at no cost.</p></details>
+      <details class="faq"><summary>How do I make a logo for free?</summary><p>Open the free logo maker above, type your brand name and tagline, choose an icon and a color theme, pick a font and layout, then press “Download logo”. Your logo is created instantly as a high-resolution PNG.</p></details>
+      <details class="faq"><summary>What can I design with Craftora?</summary><p>Logos, Instagram posts and stories, posters, flyers, presentations, resumes, business cards, YouTube thumbnails, Facebook covers, invitations, menus, quote posters and more — each with the correct ready-made size.</p></details>
+      <details class="faq"><summary>Do I need design experience?</summary><p>No. Craftora is built for beginners: start from a template, click any element to change its text, color, size or position, and download. If you can drag and drop, you can design.</p></details>
+      <details class="faq"><summary>Are my photos uploaded to a server?</summary><p>No. The editor and photo editor run entirely in your browser, so photos you add stay on your own device and are never sent anywhere.</p></details>
+      <details class="faq"><summary>What size should I use for Instagram, YouTube and print?</summary><p>Instagram post: 1080 × 1080 px. Instagram story: 1080 × 1920 px. YouTube thumbnail: 1280 × 720 px. Poster and resume: A4 ratio (794 × 1123 px). All of these are one tap away in the “Create a design” section.</p></details>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <div class="cta">
+      <div class="cta-inner">
+        <h2>Start designing — it’s free</h2>
+        <p>Whether it’s a logo for your business, a poster for an event or a post for social media — your first design is one click away, and it’s completely free.</p>
+        <a class="btn btn-white" href="#editor" style="font-size:16px;padding:13px 30px">Create your first design</a>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="#top" style="font-size:26px"><span>Craftora</span></a>
+          <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:12px 0 0;max-width:260px">The free online design tool for logos, posters, social media posts, presentations and more. Design anything, beautifully, for free.</p>
+        </div>
+        <div><h5>Create</h5><ul>
+          <li><a href="#logo-maker">Logo maker</a></li><li><a href="#editor">Poster maker</a></li><li><a href="#editor">Instagram post maker</a></li><li><a href="#editor">Presentation maker</a></li><li><a href="#editor">Resume builder</a></li><li><a href="#editor">Flyer maker</a></li>
+        </ul></div>
+        <div><h5>Tools</h5><ul>
+          <li><a href="#editor">Design editor</a></li><li><a href="#photo-editor">Photo editor</a></li><li><a href="#color-tools">Color palette generator</a></li><li><a href="#templates">Free templates</a></li><li><a href="#editor">YouTube thumbnail maker</a></li><li><a href="#editor">Business card maker</a></li>
+        </ul></div>
+        <div><h5>Popular</h5><ul>
+          <li><a href="#trending">Popular design ideas</a></li><li><a href="#templates">Sale posters</a></li><li><a href="#templates">Birthday templates</a></li><li><a href="#templates">Business promos</a></li><li><a href="#templates">Quote posters</a></li><li><a href="#faq">Help &amp; FAQ</a></li>
+        </ul></div>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Craftora — Free Design Tools. Made for creators everywhere.</span>
+        <span>Craftora is an independent free design tool and is not affiliated with Canva Inc. or any other company.</span>
+        <span>Logo maker • Poster maker • Photo editor • Free templates</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+    'use strict';
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+    /* ---------- Toast ---------- */
+    let toastTimer = null;
+    function toast(msg){
+      const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    function downloadURI(uri, name){
+      const a = document.createElement('a'); a.href = uri; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    /* ---------- Shape drawing helpers (shared by editor + logo maker) ---------- */
+    function starPath(ctx, cx, cy, r){
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++){
+        const rad = i % 2 === 0 ? r : r * 0.48;
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+    function heartPath(ctx, cx, cy, s){
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + s * 0.85);
+      ctx.bezierCurveTo(cx - s * 1.25, cy + s * 0.1, cx - s * 0.72, cy - s * 0.95, cx, cy - s * 0.32);
+      ctx.bezierCurveTo(cx + s * 0.72, cy - s * 0.95, cx + s * 1.25, cy + s * 0.1, cx, cy + s * 0.85);
+      ctx.closePath();
+    }
+    function boltPath(ctx, cx, cy, w, h){
+      ctx.beginPath();
+      ctx.moveTo(cx + w * 0.18, cy - h / 2);
+      ctx.lineTo(cx - w / 2, cy + h * 0.12);
+      ctx.lineTo(cx - w * 0.02, cy + h * 0.12);
+      ctx.lineTo(cx - w * 0.18, cy + h / 2);
+      ctx.lineTo(cx + w / 2, cy - h * 0.12);
+      ctx.lineTo(cx + w * 0.02, cy - h * 0.12);
+      ctx.closePath();
+    }
+    function crownPath(ctx, cx, cy, w, h){
+      const t = cy - h / 2, b = cy + h / 2, l = cx - w / 2, r = cx + w / 2;
+      ctx.beginPath();
+      ctx.moveTo(l, b); ctx.lineTo(l, t + h * 0.25); ctx.lineTo(cx - w * 0.25, cy);
+      ctx.lineTo(cx, t); ctx.lineTo(cx + w * 0.25, cy); ctx.lineTo(r, t + h * 0.25); ctx.lineTo(r, b);
+      ctx.closePath();
+    }
+    function leafPath(ctx, cx, cy, w, h){
+      ctx.beginPath();
+      ctx.moveTo(cx - w / 2, cy + h / 2);
+      ctx.bezierCurveTo(cx - w / 2, cy - h * 0.35, cx + w * 0.1, cy - h / 2, cx + w / 2, cy - h / 2);
+      ctx.bezierCurveTo(cx + w / 2, cy + h * 0.35, cx - w * 0.1, cy + h / 2, cx - w / 2, cy + h / 2);
+      ctx.closePath();
+    }
+    function diamondPath(ctx, cx, cy, w, h){
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - h / 2); ctx.lineTo(cx + w / 2, cy); ctx.lineTo(cx, cy + h / 2); ctx.lineTo(cx - w / 2, cy);
+      ctx.closePath();
+    }
+
+    /* ================= DESIGN TYPES ================= */
+    const DESIGN_TYPES = [
+      { id:'logo',        name:'Logo',             w:1080, h:1080, tpl:'brand',    grad:'linear-gradient(135deg,#FF6B4A,#FFB020)', label:'LOGO' },
+      { id:'ig-post',     name:'Instagram Post',   w:1080, h:1080, tpl:'sale',     grad:'linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf)', label:'POST' },
+      { id:'ig-story',    name:'Instagram Story',  w:1080, h:1920, tpl:'event',    grad:'linear-gradient(160deg,#2E3A59,#d62976)', label:'STORY' },
+      { id:'poster',      name:'Poster',           w:794,  h:1123, tpl:'sale',     grad:'linear-gradient(135deg,#ff512f,#dd2476)', label:'POSTER' },
+      { id:'presentation',name:'Presentation',     w:1920, h:1080, tpl:'business', grad:'linear-gradient(135deg,#232526,#414345)', label:'16:9' },
+      { id:'resume',      name:'Resume',           w:794,  h:1123, tpl:'resume',   grad:'linear-gradient(135deg,#396afc,#2948ff)', label:'CV' },
+      { id:'thumbnail',   name:'YouTube Thumbnail',w:1280, h:720,  tpl:'video',    grad:'linear-gradient(135deg,#e52d27,#b31217)', label:'VIDEO' },
+      { id:'fb-cover',    name:'Facebook Cover',   w:1640, h:924,  tpl:'brand',    grad:'linear-gradient(135deg,#1877f2,#FF6B4A)', label:'COVER' },
+      { id:'biz-card',    name:'Business Card',    w:1050, h:600,  tpl:'business', grad:'linear-gradient(135deg,#0f2027,#2c5364)', label:'CARD' },
+      { id:'flyer',       name:'Flyer',            w:794,  h:1123, tpl:'event',    grad:'linear-gradient(135deg,#11998e,#38ef7d)', label:'FLYER' },
+      { id:'invitation',  name:'Invitation',       w:1080, h:1350, tpl:'birthday', grad:'linear-gradient(135deg,#ee9ca7,#ffdde1)', label:'INVITE' },
+      { id:'quote',       name:'Quote Poster',     w:1080, h:1080, tpl:'quote',    grad:'linear-gradient(135deg,#232526,#000000)', label:'QUOTE' }
+    ];
+
+    /* ================= TEMPLATES ================= */
+    /* Coordinates are fractions of canvas width/height so templates fit any size. */
+    function T(o){ return Object.assign({ type:'text', fontFamily:'Poppins', bold:false, color:'#ffffff', align:'center' }, o); }
+    function S(o){ return Object.assign({ type:'shape', color:'#ffffff' }, o); }
+    const TEMPLATES = {
+      sale: { name:'Big Sale', cat:'Poster • Promo', art:'linear-gradient(135deg,#ff512f,#dd2476)', big:'BIG SALE', small:'Up to 50% off everything',
+        bg:{ type:'grad', from:'#ff512f', to:'#dd2476' },
+        els:[
+          S({ shape:'circle', x:.82, y:.16, w:.30, h:.30, color:'#ffd60a' }),
+          T({ text:'-50%', x:.82, y:.175, size:.085, bold:true, color:'#c2185b', fontFamily:'Montserrat' }),
+          T({ text:'BIG SALE', x:.5, y:.40, size:.17, bold:true, fontFamily:'Montserrat' }),
+          T({ text:'Up to 50% OFF everything', x:.5, y:.50, size:.05, color:'#ffe3ee' }),
+          S({ shape:'rect', x:.5, y:.63, w:.42, h:.085, color:'#ffffff' }),
+          T({ text:'SHOP NOW', x:.5, y:.645, size:.042, bold:true, color:'#dd2476' }),
+          T({ text:'www.yourshop.com', x:.5, y:.78, size:.034, color:'#ffd7e6' })
+        ]},
+      birthday: { name:'Birthday Party', cat:'Invitation • Party', art:'linear-gradient(135deg,#a18cd1,#fbc2eb)', big:'Birthday Party!', small:'Cake, music & fun',
+        bg:{ type:'grad', from:'#a18cd1', to:'#fbc2eb' },
+        els:[
+          S({ shape:'star', x:.16, y:.14, w:.12, h:.12, color:'#ffffff' }),
+          S({ shape:'star', x:.85, y:.2, w:.09, h:.09, color:'#ffd60a' }),
+          S({ shape:'heart', x:.85, y:.82, w:.11, h:.11, color:'#ff5c8a' }),
+          T({ text:"You're Invited!", x:.5, y:.30, size:.075, color:'#4a148c', fontFamily:'Dancing Script' }),
+          T({ text:'BIRTHDAY PARTY', x:.5, y:.44, size:.105, bold:true, color:'#311b92', fontFamily:'Montserrat' }),
+          T({ text:'Join us for cake, music & fun', x:.5, y:.53, size:.042, color:'#4a148c' }),
+          S({ shape:'rect', x:.5, y:.66, w:.5, h:.07, color:'#ffffff' }),
+          T({ text:'SAT • 7 PM • MY PLACE', x:.5, y:.672, size:.036, bold:true, color:'#2E3A59' })
+        ]},
+      business: { name:'Business Promo', cat:'Business • Corporate', art:'linear-gradient(135deg,#0f2027,#2c5364)', big:'Grow Your Business', small:'Clean corporate style',
+        bg:{ type:'grad', from:'#0f2027', to:'#2c5364' },
+        els:[
+          S({ shape:'rect', x:.09, y:.5, w:.012, h:.62, color:'#FF6B4A' }),
+          T({ text:'GROW YOUR', x:.47, y:.36, size:.11, bold:true, fontFamily:'Montserrat' }),
+          T({ text:'BUSINESS', x:.47, y:.475, size:.11, bold:true, color:'#FF6B4A', fontFamily:'Montserrat' }),
+          T({ text:'Smart strategies. Real results. Let us take your brand further, faster.', x:.47, y:.575, size:.038, color:'#cfd8dc' }),
+          S({ shape:'rect', x:.32, y:.70, w:.3, h:.075, color:'#FF6B4A' }),
+          T({ text:'GET STARTED', x:.32, y:.712, size:.036, bold:true, color:'#062a30' })
+        ]},
+      quote: { name:'Motivational Quote', cat:'Quote • Social', art:'linear-gradient(150deg,#232526,#000000)', big:'“Dream. Believe.”', small:'Daily motivation',
+        bg:{ type:'color', value:'#17171f' },
+        els:[
+          S({ shape:'star', x:.5, y:.17, w:.09, h:.09, color:'#ffd60a' }),
+          T({ text:'Dream it.', x:.5, y:.40, size:.095, bold:true, fontFamily:'Playfair Display' }),
+          T({ text:'Believe it.', x:.5, y:.50, size:.095, bold:true, fontFamily:'Playfair Display', color:'#FF6B4A' }),
+          T({ text:'Achieve it.', x:.5, y:.60, size:.095, bold:true, fontFamily:'Playfair Display' }),
+          S({ shape:'line', x:.5, y:.70, w:.22, h:.006, color:'#ffd60a' }),
+          T({ text:'— DAILY MOTIVATION —', x:.5, y:.77, size:.032, color:'#9a9ab0' })
+        ]},
+      event: { name:'Music Event', cat:'Event • Flyer', art:'linear-gradient(150deg,#2E3A59,#d62976)', big:'Live Music Night', small:'Event flyer style',
+        bg:{ type:'grad', from:'#2E3A59', to:'#d62976' },
+        els:[
+          T({ text:'LIVE', x:.5, y:.22, size:.15, bold:true, fontFamily:'Bebas Neue' }),
+          T({ text:'MUSIC NIGHT', x:.5, y:.335, size:.115, bold:true, fontFamily:'Montserrat' }),
+          T({ text:'The best bands in town, one stage, one night only.', x:.5, y:.42, size:.04, color:'#ffe3f1' }),
+          S({ shape:'circle', x:.5, y:.60, w:.30, h:.30, color:'#ffffff' }),
+          T({ text:'FRI', x:.5, y:.575, size:.05, bold:true, color:'#2E3A59' }),
+          T({ text:'25', x:.5, y:.645, size:.085, bold:true, color:'#d62976', fontFamily:'Montserrat' }),
+          T({ text:'City Arena • Doors open 8 PM', x:.5, y:.82, size:.036, color:'#ffe3f1' })
+        ]},
+      food: { name:'Tasty Food', cat:'Food • Menu', art:'linear-gradient(135deg,#f7971e,#ffd200)', big:'Tasty & Fresh', small:'Restaurant promo',
+        bg:{ type:'grad', from:'#f7971e', to:'#ffd200' },
+        els:[
+          T({ text:'TASTY & FRESH', x:.5, y:.30, size:.115, bold:true, color:'#5d3000', fontFamily:'Montserrat' }),
+          T({ text:'Burgers • Pizza • Shakes', x:.5, y:.40, size:.048, bold:true, color:'#7a4a00' }),
+          S({ shape:'circle', x:.5, y:.60, w:.34, h:.34, color:'#ffffff' }),
+          T({ text:'ONLY', x:.5, y:.565, size:.04, bold:true, color:'#e65100' }),
+          T({ text:'$9.99', x:.5, y:.635, size:.085, bold:true, color:'#bf360c', fontFamily:'Montserrat' }),
+          T({ text:'Order now — hot & fresh in 30 minutes', x:.5, y:.83, size:.036, color:'#5d3000' })
+        ]},
+      brand: { name:'Brand Launch', cat:'Logo • Brand', art:'linear-gradient(135deg,#FF6B4A,#2E3A59)', big:'Your Brand Here', small:'Launch announcement',
+        bg:{ type:'grad', from:'#FF6B4A', to:'#2E3A59' },
+        els:[
+          S({ shape:'ring', x:.5, y:.30, w:.20, h:.20, color:'#ffffff' }),
+          S({ shape:'star', x:.5, y:.30, w:.10, h:.10, color:'#ffffff' }),
+          T({ text:'YOUR BRAND', x:.5, y:.52, size:.105, bold:true, fontFamily:'Montserrat' }),
+          T({ text:'Something new is coming', x:.5, y:.60, size:.042, color:'#e6f9fa' }),
+          S({ shape:'line', x:.5, y:.68, w:.2, h:.006, color:'#ffffff' }),
+          T({ text:'LAUNCHING SOON', x:.5, y:.735, size:.034, bold:true, color:'#ffffff' })
+        ]},
+      video: { name:'Video Thumbnail', cat:'YouTube • Video', art:'linear-gradient(135deg,#e52d27,#b31217)', big:'WATCH THIS!', small:'Thumbnail style',
+        bg:{ type:'grad', from:'#e52d27', to:'#7a0c10' },
+        els:[
+          S({ shape:'triangle', x:.76, y:.5, w:.30, h:.42, color:'#ffffff' }),
+          T({ text:'WATCH', x:.36, y:.40, size:.16, bold:true, fontFamily:'Montserrat' }),
+          T({ text:'THIS!', x:.36, y:.56, size:.16, bold:true, color:'#ffd60a', fontFamily:'Montserrat' }),
+          T({ text:'You won’t believe what happens next…', x:.36, y:.665, size:.045, color:'#ffd9d9' })
+        ]},
+      resume: { name:'Pro Resume', cat:'Resume • CV', art:'linear-gradient(135deg,#396afc,#2948ff)', big:'Your Name', small:'Professional CV',
+        bg:{ type:'color', value:'#ffffff' },
+        els:[
+          S({ shape:'rect', x:.5, y:.10, w:1, h:.20, color:'#2948ff' }),
+          T({ text:'YOUR NAME', x:.5, y:.115, size:.085, bold:true, fontFamily:'Montserrat' }),
+          T({ text:'Marketing Manager', x:.5, y:.165, size:.038, color:'#dbe4ff' }),
+          T({ text:'EXPERIENCE', x:.28, y:.30, size:.042, bold:true, color:'#2948ff' }),
+          T({ text:'• Led a team of 8 on brand campaigns\n• Grew social followers by 120%\n• Launched 3 products end-to-end', x:.28, y:.36, size:.034, color:'#333344' }),
+          T({ text:'SKILLS', x:.28, y:.56, size:.042, bold:true, color:'#2948ff' }),
+          T({ text:'Design • Marketing • Leadership\nCommunication • Analytics', x:.28, y:.615, size:.034, color:'#333344' }),
+          T({ text:'CONTACT', x:.28, y:.74, size:.042, bold:true, color:'#2948ff' }),
+          T({ text:'you@email.com • +1 555 010 2030', x:.28, y:.79, size:.034, color:'#333344' })
+        ]}
+    };
+
+    /* ================= EDITOR STATE ================= */
+    const stage = $('#stage'), sctx = stage.getContext('2d');
+    const ed = {
+      w: 1080, h: 1080,
+      bg: { type:'grad', from:'#FF6B4A', to:'#2E3A59' },
+      els: [], sel: -1
+    };
+    let uid = 1;
+
+    function loadTemplate(key, w, h){
+      const t = TEMPLATES[key]; if (!t) return;
+      ed.w = w; ed.h = h; stage.width = w; stage.height = h;
+      ed.bg = JSON.parse(JSON.stringify(t.bg));
+      ed.els = t.els.map(e => {
+        const c = Object.assign({}, e, { id: uid++ });
+        c.x = e.x * w; c.y = e.y * h;
+        if (e.size) c.size = e.size * Math.min(w, h);
+        if (e.w !== undefined) c.w = e.w * w;
+        if (e.h !== undefined) c.h = e.h * h;
+        return c;
+      });
+      ed.sel = -1;
+      render(); renderLayers(); renderProps();
+    }
+    function setSize(w, h, tplKey){
+      loadTemplate(tplKey || 'brand', w, h);
+    }
+
+    /* ================= RENDER ================= */
+    function drawShapePath(ctx, el){
+      const { x, y } = el, w = el.w || 120, h = el.h || 120;
+      ctx.beginPath();
+      switch (el.shape){
+        case 'rect': ctx.rect(x - w/2, y - h/2, w, h); break;
+        case 'circle': ctx.ellipse(x, y, w/2, h/2, 0, 0, Math.PI * 2); break;
+        case 'ring': ctx.ellipse(x, y, w/2, h/2, 0, 0, Math.PI * 2); break;
+        case 'triangle': ctx.moveTo(x, y - h/2); ctx.lineTo(x + w/2, y + h/2); ctx.lineTo(x - w/2, y + h/2); ctx.closePath(); break;
+        case 'star': starPath(ctx, x, y, Math.min(w, h)/2); break;
+        case 'heart': heartPath(ctx, x, y, Math.min(w, h)/2.4); break;
+        case 'line': ctx.rect(x - w/2, y - Math.max(h,3)/2, w, Math.max(h,3)); break;
+        case 'diamond': diamondPath(ctx, x, y, w, h); break;
+        default: ctx.rect(x - w/2, y - h/2, w, h);
+      }
+    }
+    function elBox(el){
+      if (el.type === 'text'){
+        const fs = effSize(el);
+        sctx.font = (el.bold ? '700 ' : '500 ') + fs + 'px ' + el.fontFamily + ', sans-serif';
+        const lines = el.text.split('\n');
+        const wdt = Math.max.apply(null, lines.map(l => sctx.measureText(l).width));
+        return { x: el.x - wdt/2, y: el.y - fs * 0.85, w: wdt, h: fs * 1.25 * lines.length };
+      }
+      if (el.type === 'image') return { x: el.x - el.w/2, y: el.y - el.h/2, w: el.w, h: el.h };
+      return { x: el.x - (el.w||120)/2, y: el.y - (el.h||120)/2, w: el.w||120, h: el.h||120 };
+    }
+    function fontOf(el){ return (el.bold ? '700 ' : '500 ') + el.size + 'px ' + el.fontFamily + ', sans-serif'; }
+    /* Shrink-to-fit: a text element never renders wider than 94% of the canvas. */
+    function effSize(el){
+      sctx.font = fontOf(el);
+      const lines = el.text.split('\n');
+      const wdt = Math.max.apply(null, lines.map(l => sctx.measureText(l).width));
+      const maxW = ed.w * 0.94;
+      return wdt > maxW ? el.size * maxW / wdt : el.size;
+    }
+
+    function render(){
+      const ctx = sctx, W = ed.w, H = ed.h;
+      ctx.save();
+      if (ed.bg.type === 'grad'){
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, ed.bg.from); g.addColorStop(1, ed.bg.to);
+        ctx.fillStyle = g;
+      } else ctx.fillStyle = ed.bg.value;
+      ctx.fillRect(0, 0, W, H);
+
+      ed.els.forEach(el => {
+        ctx.save();
+        if (el.type === 'text'){
+          const fs = effSize(el);
+          ctx.font = (el.bold ? '700 ' : '500 ') + fs + 'px ' + el.fontFamily + ', sans-serif';
+          ctx.fillStyle = el.color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          const lines = el.text.split('\n');
+          lines.forEach((line, i) => ctx.fillText(line, el.x, el.y + (i - (lines.length - 1) / 2) * fs * 1.22));
+        } else if (el.type === 'shape'){
+          drawShapePath(ctx, el);
+          if (el.shape === 'ring'){ ctx.strokeStyle = el.color; ctx.lineWidth = Math.max(6, Math.min(el.w, el.h) * 0.09); ctx.stroke(); }
+          else { ctx.fillStyle = el.color; ctx.fill(); }
+        } else if (el.type === 'image' && el.img){
+          ctx.drawImage(el.img, el.x - el.w/2, el.y - el.h/2, el.w, el.h);
+        }
+        ctx.restore();
+      });
+
+      if (ed.sel >= 0 && ed.els[ed.sel]){
+        const b = elBox(ed.els[ed.sel]);
+        ctx.strokeStyle = '#FFB020'; ctx.lineWidth = Math.max(2, W * 0.003); ctx.setLineDash([10, 7]);
+        ctx.strokeRect(b.x - 8, b.y - 8, b.w + 16, b.h + 16);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#FFB020';
+        [[b.x-8,b.y-8],[b.x+b.w+8,b.y-8],[b.x-8,b.y+b.h+8],[b.x+b.w+8,b.y+b.h+8]].forEach(p => ctx.fillRect(p[0]-6, p[1]-6, 12, 12));
+      }
+      ctx.restore();
+    }
+
+    /* ================= POINTER / DRAG ================= */
+    function stagePos(evt){
+      const r = stage.getBoundingClientRect();
+      return { x: (evt.clientX - r.left) * ed.w / r.width, y: (evt.clientY - r.top) * ed.h / r.height };
+    }
+    let drag = null;
+    stage.addEventListener('pointerdown', e => {
+      const p = stagePos(e);
+      let hit = -1;
+      for (let i = ed.els.length - 1; i >= 0; i--){
+        const b = elBox(ed.els[i]);
+        if (p.x >= b.x - 10 && p.x <= b.x + b.w + 10 && p.y >= b.y - 10 && p.y <= b.y + b.h + 10){ hit = i; break; }
+      }
+      ed.sel = hit;
+      if (hit >= 0){ drag = { dx: ed.els[hit].x - p.x, dy: ed.els[hit].y - p.y }; stage.setPointerCapture(e.pointerId); }
+      render(); renderLayers(); renderProps();
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!drag || ed.sel < 0) return;
+      const p = stagePos(e), el = ed.els[ed.sel];
+      el.x = Math.min(ed.w + 60, Math.max(-60, p.x + drag.dx));
+      el.y = Math.min(ed.h + 60, Math.max(-60, p.y + drag.dy));
+      render();
+    });
+    ['pointerup','pointercancel'].forEach(ev => stage.addEventListener(ev, () => { drag = null; }));
+
+    /* ================= RAIL / PANES ================= */
+    $$('.rail button').forEach(btn => btn.addEventListener('click', () => {
+      $$('.rail button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $$('.pane').forEach(p => p.classList.remove('show'));
+      $('#pane-' + btn.dataset.pane).classList.add('show');
+    }));
+    function openPane(name){
+      $$('.rail button').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+      $$('.pane').forEach(p => p.classList.toggle('show', p.id === 'pane-' + name));
+    }
+
+    /* Templates list in side panel */
+    Object.keys(TEMPLATES).forEach(key => {
+      const t = TEMPLATES[key];
+      const d = document.createElement('button');
+      d.className = 'tpl-mini'; d.style.background = t.art; d.textContent = t.name; d.type = 'button';
+      d.addEventListener('click', () => { loadTemplate(key, ed.w, ed.h); toast('Template applied: ' + t.name); });
+      $('#tplList').appendChild(d);
+    });
+
+    /* Gallery cards */
+    Object.keys(TEMPLATES).forEach(key => {
+      const t = TEMPLATES[key];
+      const card = document.createElement('button');
+      card.className = 'tpl-card'; card.type = 'button';
+      card.innerHTML = '<div class="tpl-art" style="background:' + t.art + '"><div class="t-big"></div><div class="t-small"></div></div>' +
+        '<div class="tpl-meta"><div><b></b><small></small></div><span class="use">Use template</span></div>';
+      card.querySelector('.t-big').textContent = t.big;
+      card.querySelector('.t-small').textContent = t.small;
+      card.querySelector('.tpl-meta b').textContent = t.name;
+      card.querySelector('.tpl-meta small').textContent = t.cat;
+      card.addEventListener('click', () => {
+        loadTemplate(key, ed.w, ed.h);
+        document.getElementById('editor').scrollIntoView({ behavior:'smooth' });
+        toast('Template loaded in the editor: ' + t.name);
+      });
+      $('#tplGallery').appendChild(card);
+    });
+
+    /* ================= ADD TEXT / SHAPES ================= */
+    const TEXT_PRESETS = {
+      heading:    { text:'Add a heading', size:.085, bold:true, fontFamily:'Poppins' },
+      subheading: { text:'Add a subheading', size:.052, bold:false, fontFamily:'Poppins' },
+      body:       { text:'Add a little bit of body text', size:.034, bold:false, fontFamily:'Poppins' },
+      sale:       { text:'BIG SALE', size:.11, bold:true, fontFamily:'Montserrat', color:'#e5484d' },
+      script:     { text:'Lovely words', size:.085, bold:false, fontFamily:'Dancing Script', color:'#2E3A59' },
+      serif:      { text:'Elegant Title', size:.08, bold:true, fontFamily:'Playfair Display' }
+    };
+    $$('[data-addtext]').forEach(btn => btn.addEventListener('click', () => {
+      const p = TEXT_PRESETS[btn.dataset.addtext];
+      const el = { id: uid++, type:'text', text:p.text, x: ed.w/2, y: ed.h/2,
+        size: p.size * Math.min(ed.w, ed.h), bold: !!p.bold, fontFamily: p.fontFamily,
+        color: p.color || (ed.bg.type === 'color' && isLight(ed.bg.value) ? '#14141f' : '#ffffff'), align:'center' };
+      ed.els.push(el); ed.sel = ed.els.length - 1;
+      render(); renderLayers(); renderProps();
+    }));
+    function isLight(hex){
+      const n = parseInt(hex.slice(1), 16);
+      return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 150;
+    }
+
+    const SHAPES = [
+      { id:'rect',    label:'Square',   svg:'<rect x="4" y="4" width="16" height="16" rx="2" fill="#2E3A59"/>' },
+      { id:'circle',  label:'Circle',   svg:'<circle cx="12" cy="12" r="8.5" fill="#FF6B4A"/>' },
+      { id:'ring',    label:'Frame ring', svg:'<circle cx="12" cy="12" r="8" fill="none" stroke="#ff5c8a" stroke-width="3"/>' },
+      { id:'triangle',label:'Triangle', svg:'<path d="M12 4 21 20H3z" fill="#ffb020"/>' },
+      { id:'star',    label:'Star',     svg:'<path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3-1.3-6.2L.4 9.5l6.3-.7z" fill="#ffd60a" transform="scale(.92) translate(1 1)"/>' },
+      { id:'heart',   label:'Heart',    svg:'<path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.9 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.5 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="#ff5c8a"/>' },
+      { id:'line',    label:'Line',     svg:'<rect x="3" y="11" width="18" height="2.4" rx="1.2" fill="#63637a"/>' },
+      { id:'diamond', label:'Diamond',  svg:'<path d="M12 3 21 12 12 21 3 12z" fill="#38ef7d"/>' }
+    ];
+    SHAPES.forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'shape-btn'; b.type = 'button'; b.title = s.label; b.setAttribute('aria-label', 'Add ' + s.label);
+      b.innerHTML = '<svg viewBox="0 0 24 24">' + s.svg + '</svg>';
+      b.addEventListener('click', () => {
+        const base = Math.min(ed.w, ed.h);
+        const el = { id: uid++, type:'shape', shape: s.id, x: ed.w/2, y: ed.h/2,
+          w: s.id === 'line' ? base * .4 : base * .28, h: s.id === 'line' ? base * .012 : base * .28,
+          color: '#ffd60a' };
+        ed.els.push(el); ed.sel = ed.els.length - 1;
+        render(); renderLayers(); renderProps();
+      });
+      $('#shapeGrid').appendChild(b);
+    });
+
+    /* ================= BACKGROUND ================= */
+    const BG_COLORS = ['#ffffff','#000000','#17171f','#ffd60a','#ff5c8a','#e5484d','#ff8a00','#38ef7d','#FF6B4A','#FFB020','#2E3A59','#fbc2eb','#fff3e0','#e8f5e9','#311b92','#5d3000'];
+    BG_COLORS.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'swatch'; b.style.background = c; b.type = 'button'; b.title = c; b.setAttribute('aria-label','Background ' + c);
+      b.addEventListener('click', () => { ed.bg = { type:'color', value:c }; $('#bgColor').value = c; render(); });
+      $('#bgSwatches').appendChild(b);
+    });
+    $('#bgColor').addEventListener('input', e => { ed.bg = { type:'color', value: e.target.value }; render(); });
+    const GRADS = [
+      ['#FF6B4A','#2E3A59'], ['#ff512f','#dd2476'], ['#f7971e','#ffd200'], ['#11998e','#38ef7d'],
+      ['#396afc','#2948ff'], ['#a18cd1','#fbc2eb'], ['#232526','#000000'], ['#ee9ca7','#ffdde1'],
+      ['#fc4a1a','#f7b733'], ['#8e2de2','#4a00e0'], ['#2193b0','#6dd5ed'], ['#ee0979','#ff6a00']
+    ];
+    GRADS.forEach(g => {
+      const b = document.createElement('button');
+      b.className = 'grad-mini'; b.type = 'button';
+      b.style.background = 'linear-gradient(135deg,' + g[0] + ',' + g[1] + ')';
+      b.setAttribute('aria-label', 'Gradient ' + g[0] + ' to ' + g[1]);
+      b.addEventListener('click', () => { ed.bg = { type:'grad', from:g[0], to:g[1] }; render(); });
+      $('#gradList').appendChild(b);
+    });
+
+    /* ================= UPLOAD IMAGE ================= */
+    $('#imgUpload').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = Math.min(ed.w, ed.h) * 0.62;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        ed.els.push({ id: uid++, type:'image', img: img, x: ed.w/2, y: ed.h/2, w: img.width * scale, h: img.height * scale });
+        ed.sel = ed.els.length - 1;
+        render(); renderLayers(); renderProps();
+        toast('Photo added to your design');
+      };
+      img.src = URL.createObjectURL(f);
+      e.target.value = '';
+    });
+
+    /* ================= LAYERS ================= */
+    function elLabel(el){
+      if (el.type === 'text') return 'Text: ' + (el.text.split('\n')[0].slice(0, 18) || 'Text');
+      if (el.type === 'image') return 'Photo';
+      return 'Shape: ' + el.shape;
+    }
+    function renderLayers(){
+      const list = $('#layerList'); list.innerHTML = '';
+      if (!ed.els.length){ list.innerHTML = '<p style="color:var(--muted);font-size:13px">No elements yet. Add text or shapes to see layers here.</p>'; return; }
+      ed.els.map((el, i) => ({ el, i })).reverse().forEach(({ el, i }) => {
+        const b = document.createElement('button');
+        b.className = 'layer-item' + (i === ed.sel ? ' sel' : ''); b.type = 'button';
+        const dotColor = el.type === 'image' ? '#FF6B4A' : (el.color || '#2E3A59');
+        b.innerHTML = '<span class="dot" style="background:' + dotColor + '"></span><span></span>';
+        b.querySelector('span:last-child').textContent = elLabel(el);
+        b.addEventListener('click', () => { ed.sel = i; render(); renderLayers(); renderProps(); });
+        list.appendChild(b);
+      });
+    }
+
+    /* ================= PROPERTIES ================= */
+    function renderProps(){
+      const body = $('#propsBody');
+      const el = ed.els[ed.sel];
+      if (!el){ body.innerHTML = '<p class="empty-note">Select an element on the canvas to edit it here — or add text, shapes and photos from the left panel.</p>'; return; }
+      let html = '';
+      if (el.type === 'text'){
+        html += '<div class="field"><label>Text</label><textarea id="pText" rows="2"></textarea></div>';
+        html += '<div class="field"><label>Font</label><select id="pFont">' +
+          ['Poppins','Montserrat','Playfair Display','Dancing Script','Bebas Neue','Georgia','Arial'].map(f =>
+            '<option value="' + f + '"' + (el.fontFamily === f ? ' selected' : '') + '>' + f + '</option>').join('') + '</select></div>';
+        html += '<div class="field"><label>Size <span id="pSizeVal"></span></label><input type="range" id="pSize" min="14" max="' + Math.round(Math.min(ed.w, ed.h) * 0.42) + '" value="' + Math.round(el.size) + '"></div>';
+        html += '<div class="field"><label>Text color</label><input type="color" id="pColor" value="' + el.color + '"></div>';
+        html += '<div class="prop-row" style="margin-bottom:12px"><button class="mini-btn toggle-bold' + (el.bold ? ' active' : '') + '" id="pBold" type="button">Bold</button></div>';
+      } else if (el.type === 'shape'){
+        html += '<div class="field"><label>Color</label><input type="color" id="pColor" value="' + el.color + '"></div>';
+        html += '<div class="field"><label>Width <span id="pWVal"></span></label><input type="range" id="pW" min="10" max="' + ed.w + '" value="' + Math.round(el.w) + '"></div>';
+        html += '<div class="field"><label>Height <span id="pHVal"></span></label><input type="range" id="pH" min="4" max="' + ed.h + '" value="' + Math.round(el.h) + '"></div>';
+      } else if (el.type === 'image'){
+        html += '<div class="field"><label>Width <span id="pWVal"></span></label><input type="range" id="pW" min="30" max="' + ed.w * 1.4 + '" value="' + Math.round(el.w) + '"></div>';
+        html += '<div class="field"><label>Height <span id="pHVal"></span></label><input type="range" id="pH" min="30" max="' + ed.h * 1.4 + '" value="' + Math.round(el.h) + '"></div>';
+        html += '<div class="prop-row" style="margin-bottom:12px"><button class="mini-btn" id="pLock" type="button">Keep photo ratio</button></div>';
+      }
+      html += '<div class="prop-row" style="margin-bottom:8px"><button class="mini-btn" id="pUp" type="button">Bring forward</button><button class="mini-btn" id="pDown" type="button">Send backward</button></div>';
+      html += '<div class="prop-row"><button class="mini-btn" id="pDup" type="button">Duplicate</button><button class="mini-btn danger" id="pDel" type="button">Delete</button></div>';
+      body.innerHTML = html;
+
+      const q = s => body.querySelector(s);
+      if (el.type === 'text'){
+        q('#pText').value = el.text;
+        q('#pText').addEventListener('input', e => { el.text = e.target.value; render(); renderLayers(); });
+        q('#pFont').addEventListener('change', e => { el.fontFamily = e.target.value; render(); });
+        q('#pSizeVal').textContent = Math.round(el.size) + 'px';
+        q('#pSize').addEventListener('input', e => { el.size = +e.target.value; q('#pSizeVal').textContent = el.size + 'px'; render(); });
+        q('#pBold').addEventListener('click', e => { el.bold = !el.bold; e.target.classList.toggle('active', el.bold); render(); });
+      }
+      if (el.type === 'shape' || el.type === 'text'){
+        q('#pColor').addEventListener('input', e => { el.color = e.target.value; render(); renderLayers(); });
+      }
+      if (el.type === 'shape' || el.type === 'image'){
+        const ratio = el.type === 'image' && el.img ? el.img.width / el.img.height : null;
+        let locked = true;
+        q('#pWVal').textContent = Math.round(el.w) + 'px';
+        q('#pHVal').textContent = Math.round(el.h) + 'px';
+        q('#pW').addEventListener('input', e => {
+          el.w = +e.target.value; q('#pWVal').textContent = el.w + 'px';
+          if (el.type === 'image' && locked && ratio){ el.h = Math.round(el.w / ratio); q('#pH').value = el.h; q('#pHVal').textContent = el.h + 'px'; }
+          render();
+        });
+        q('#pH').addEventListener('input', e => {
+          el.h = +e.target.value; q('#pHVal').textContent = el.h + 'px';
+          if (el.type === 'image' && locked && ratio){ el.w = Math.round(el.h * ratio); q('#pW').value = el.w; q('#pWVal').textContent = el.w + 'px'; }
+          render();
+        });
+        const lockBtn = q('#pLock');
+        if (lockBtn){ lockBtn.classList.add('active'); lockBtn.style.borderColor = 'var(--amber)';
+          lockBtn.addEventListener('click', () => { locked = !locked; lockBtn.style.borderColor = locked ? 'var(--amber)' : ''; lockBtn.textContent = locked ? 'Ratio locked' : 'Keep photo ratio'; }); }
+      }
+      q('#pUp').addEventListener('click', () => { const i = ed.sel; if (i < ed.els.length - 1){ [ed.els[i], ed.els[i+1]] = [ed.els[i+1], ed.els[i]]; ed.sel = i + 1; render(); renderLayers(); renderProps(); } });
+      q('#pDown').addEventListener('click', () => { const i = ed.sel; if (i > 0){ [ed.els[i], ed.els[i-1]] = [ed.els[i-1], ed.els[i]]; ed.sel = i - 1; render(); renderLayers(); renderProps(); } });
+      q('#pDup').addEventListener('click', () => {
+        const c = Object.assign({}, el, { id: uid++, x: el.x + 28, y: el.y + 28 });
+        ed.els.splice(ed.sel + 1, 0, c); ed.sel += 1; render(); renderLayers(); renderProps();
+      });
+      q('#pDel').addEventListener('click', () => { ed.els.splice(ed.sel, 1); ed.sel = -1; render(); renderLayers(); renderProps(); });
+    }
+
+    /* ================= EDITOR TOP BAR ================= */
+    const sizeSelect = $('#sizeSelect');
+    DESIGN_TYPES.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t.id; o.textContent = t.name + ' — ' + t.w + ' × ' + t.h;
+      sizeSelect.appendChild(o);
+    });
+    sizeSelect.value = 'ig-post';
+    sizeSelect.addEventListener('change', () => {
+      const t = DESIGN_TYPES.find(d => d.id === sizeSelect.value);
+      if (t) setSize(t.w, t.h, t.tpl);
+    });
+    $('#clearBtn').addEventListener('click', () => {
+      ed.els = []; ed.sel = -1; ed.bg = { type:'color', value:'#ffffff' };
+      render(); renderLayers(); renderProps(); toast('Canvas cleared');
+    });
+    $('#downloadBtn').addEventListener('click', () => {
+      const prevSel = ed.sel; ed.sel = -1; render();
+      const name = ($('#docName').value || 'craftora-design').trim().replace(/\s+/g, '-').toLowerCase();
+      downloadURI(stage.toDataURL('image/png'), name + '.png');
+      ed.sel = prevSel; render();
+      toast('Design downloaded as PNG');
+    });
+
+    /* Design type cards */
+    DESIGN_TYPES.forEach(t => {
+      const card = document.createElement('button');
+      card.className = 'type-card'; card.type = 'button'; card.dataset.search = t.name.toLowerCase();
+      card.innerHTML = '<div class="type-thumb" style="background:' + t.grad + '"></div><b></b><small>' + t.w + ' × ' + t.h + ' px</small>';
+      card.querySelector('.type-thumb').textContent = t.label;
+      card.querySelector('b').textContent = t.name;
+      card.addEventListener('click', () => {
+        sizeSelect.value = t.id; setSize(t.w, t.h, t.tpl);
+        document.getElementById('editor').scrollIntoView({ behavior:'smooth' });
+      });
+      $('#typeGrid').appendChild(card);
+    });
+
+    /* Hero search */
+    function doSearch(q){
+      q = (q || '').trim().toLowerCase();
+      let firstVisible = null;
+      $$('#typeGrid .type-card').forEach(c => {
+        const show = !q || c.dataset.search.includes(q) || q.split(' ').some(w => w.length > 2 && c.dataset.search.includes(w));
+        c.classList.toggle('hidden', !show);
+        if (show && !firstVisible) firstVisible = c;
+      });
+      document.getElementById('create').scrollIntoView({ behavior:'smooth' });
+      if (q && !firstVisible) toast('No exact match — showing all design types');
+    }
+    $('#searchForm').addEventListener('submit', e => { e.preventDefault(); doSearch($('#searchInput').value); });
+    $$('.chip').forEach(ch => ch.addEventListener('click', () => { $('#searchInput').value = ch.dataset.search; doSearch(ch.dataset.search); }));
+
+    /* Init editor */
+    loadTemplate('sale', 1080, 1080);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
+
+    /* ================= LOGO MAKER ================= */
+    const logoCanvas = $('#logoCanvas'), lctx = logoCanvas.getContext('2d');
+    const LOGO_ICONS = [
+      { id:'star',    label:'Star',    svg:'<path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3-1.3-6.2L.4 9.5l6.3-.7z" fill="currentColor" transform="scale(.92) translate(1 1)"/>' },
+      { id:'heart',   label:'Heart',   svg:'<path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.5 5.9 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.5 0 4.9 2 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9z" fill="currentColor"/>' },
+      { id:'bolt',    label:'Bolt',    svg:'<path d="M13 2 4.5 13.5H11L9.8 22 19 9.5h-6.5z" fill="currentColor"/>' },
+      { id:'crown',   label:'Crown',   svg:'<path d="M3 18.5v-9L8.5 13 12 6l3.5 7L21 9.5v9z" fill="currentColor"/>' },
+      { id:'leaf',    label:'Leaf',    svg:'<path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-13 15M5 19c1-5 4-8.5 8-11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' },
+      { id:'diamond', label:'Diamond', svg:'<path d="M12 3 21 12 12 21 3 12z" fill="currentColor"/>' },
+      { id:'sun',     label:'Sun',     svg:'<circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' },
+      { id:'mountain',label:'Peak',    svg:'<path d="M3 19 9.5 7l3.5 5.5L15.5 9 21 19z" fill="currentColor"/>' }
+    ];
+    const LOGO_THEMES = [
+      { bg:'#ffffff', icon:'#2E3A59', text:'#14141f', tag:'#63637a' },
+      { bg:'#14141f', icon:'#ffd60a', text:'#ffffff', tag:'#bdbdd0' },
+      { bg:'#2E3A59', icon:'#ffffff', text:'#ffffff', tag:'#e4d6ff' },
+      { bg:'#FF6B4A', icon:'#ffffff', text:'#ffffff', tag:'#d8fbfc' },
+      { bg:'#fff7ed', icon:'#e65100', text:'#5d3000', tag:'#a1887f' },
+      { bg:'#0d3b2e', icon:'#38ef7d', text:'#ffffff', tag:'#a7d7c5' },
+      { bg:'#fdf2f8', icon:'#d62976', text:'#500f30', tag:'#a06a85' },
+      { bg:'#1d4ed8', icon:'#ffffff', text:'#ffffff', tag:'#c7dbff' }
+    ];
+    const logo = { icon:'star', theme:0 };
+    LOGO_ICONS.forEach(ic => {
+      const b = document.createElement('button');
+      b.className = 'icon-choice' + (ic.id === logo.icon ? ' active' : ''); b.type = 'button';
+      b.innerHTML = '<svg viewBox="0 0 24 24">' + ic.svg + '</svg>' + ic.label;
+      b.addEventListener('click', () => { logo.icon = ic.id; $$('#iconChoices .icon-choice').forEach(x => x.classList.remove('active')); b.classList.add('active'); drawLogo(); });
+      $('#iconChoices').appendChild(b);
+    });
+    LOGO_THEMES.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.className = 'theme-dot' + (i === 0 ? ' active' : ''); b.type = 'button';
+      b.style.background = 'linear-gradient(135deg,' + t.icon + ' 50%,' + t.bg + ' 50%)';
+      b.setAttribute('aria-label', 'Logo theme ' + (i + 1));
+      b.addEventListener('click', () => { logo.theme = i; $$('#logoThemes .theme-dot').forEach(x => x.classList.remove('active')); b.classList.add('active'); drawLogo(); });
+      $('#logoThemes').appendChild(b);
+    });
+    function drawLogoIcon(ctx, id, cx, cy, s, color){
+      ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = color;
+      const w = s, h = s;
+      if (id === 'star'){ starPath(ctx, cx, cy, s/2); ctx.fill(); }
+      else if (id === 'heart'){ heartPath(ctx, cx, cy, s/2.3); ctx.fill(); }
+      else if (id === 'bolt'){ boltPath(ctx, cx, cy, w * .8, h); ctx.fill(); }
+      else if (id === 'crown'){ crownPath(ctx, cx, cy, w, h * .78); ctx.fill(); }
+      else if (id === 'leaf'){ leafPath(ctx, cx, cy, w, h); ctx.fill(); }
+      else if (id === 'diamond'){ diamondPath(ctx, cx, cy, w, h); ctx.fill(); }
+      else if (id === 'sun'){
+        ctx.beginPath(); ctx.arc(cx, cy, s * .24, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = s * .07; ctx.lineCap = 'round';
+        for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * s * .34, cy + Math.sin(a) * s * .34);
+          ctx.lineTo(cx + Math.cos(a) * s * .48, cy + Math.sin(a) * s * .48);
+          ctx.stroke(); }
+      }
+      else if (id === 'mountain'){
+        ctx.beginPath();
+        ctx.moveTo(cx - w/2, cy + h/2); ctx.lineTo(cx - w * .14, cy - h/2); ctx.lineTo(cx + w * .1, cy + h * .05);
+        ctx.lineTo(cx + w * .24, cy - h * .22); ctx.lineTo(cx + w/2, cy + h/2); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+    function drawLogo(){
+      const ctx = lctx, W = logoCanvas.width, H = logoCanvas.height;
+      const theme = LOGO_THEMES[logo.theme];
+      const name = ($('#logoName').value || 'Your Brand').trim() || 'Your Brand';
+      const tag = $('#logoTag').value.trim();
+      const font = $('#logoFont').value;
+      const layout = $('#logoLayout').value;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const fitSize = (text, weight, fam, maxW, start) => {
+        let s = start;
+        ctx.font = weight + ' ' + s + 'px ' + fam + ', sans-serif';
+        while (ctx.measureText(text).width > maxW && s > 20){ s -= 4; ctx.font = weight + ' ' + s + 'px ' + fam + ', sans-serif'; }
+        return s;
+      };
+      if (layout === 'badge'){
+        ctx.beginPath(); ctx.arc(W/2, H/2, W * .36, 0, Math.PI * 2); ctx.strokeStyle = theme.icon; ctx.lineWidth = 7; ctx.stroke();
+        ctx.beginPath(); ctx.arc(W/2, H/2, W * .325, 0, Math.PI * 2); ctx.strokeStyle = theme.icon; ctx.lineWidth = 2; ctx.stroke();
+        drawLogoIcon(ctx, logo.icon, W/2, H * .36, 120, theme.icon);
+        ctx.fillStyle = theme.text;
+        const s1 = fitSize(name.toUpperCase(), '700', font, W * .56, 62);
+        ctx.font = '700 ' + s1 + 'px ' + font + ', sans-serif';
+        ctx.fillText(name.toUpperCase(), W/2, H * .545);
+        if (tag){ ctx.fillStyle = theme.tag; ctx.font = '500 27px Poppins, sans-serif'; ctx.fillText(tag, W/2, H * .635); }
+      } else if (layout === 'left'){
+        const nameSize = fitSize(name, '700', font, W * .52, 96);
+        ctx.textAlign = 'left';
+        ctx.font = '700 ' + nameSize + 'px ' + font + ', sans-serif';
+        const nw = ctx.measureText(name).width;
+        const totalW = 150 + 36 + nw, startX = (W - totalW) / 2;
+        drawLogoIcon(ctx, logo.icon, startX + 75, H/2 - (tag ? 18 : 0), 150, theme.icon);
+        ctx.fillStyle = theme.text; ctx.fillText(name, startX + 186, H/2 - (tag ? 26 : 0));
+        if (tag){ ctx.fillStyle = theme.tag; ctx.font = '500 30px Poppins, sans-serif'; ctx.fillText(tag, startX + 188, H/2 + nameSize * .48); }
+        ctx.textAlign = 'center';
+      } else {
+        drawLogoIcon(ctx, logo.icon, W/2, H * .30, 190, theme.icon);
+        ctx.fillStyle = theme.text;
+        const s1 = fitSize(name, '700', font, W * .84, 104);
+        ctx.font = '700 ' + s1 + 'px ' + font + ', sans-serif';
+        ctx.fillText(name, W/2, H * .545);
+        if (tag){ ctx.fillStyle = theme.tag; ctx.font = '500 34px Poppins, sans-serif'; ctx.fillText(tag, W/2, H * .65); }
+      }
+    }
+    ['logoName','logoTag'].forEach(id => $('#' + id).addEventListener('input', drawLogo));
+    ['logoFont','logoLayout'].forEach(id => $('#' + id).addEventListener('change', drawLogo));
+    $('#logoRandom').addEventListener('click', () => {
+      logo.icon = LOGO_ICONS[Math.floor(Math.random() * LOGO_ICONS.length)].id;
+      logo.theme = Math.floor(Math.random() * LOGO_THEMES.length);
+      $$('#iconChoices .icon-choice').forEach((x, i) => x.classList.toggle('active', LOGO_ICONS[i].id === logo.icon));
+      $$('#logoThemes .theme-dot').forEach((x, i) => x.classList.toggle('active', i === logo.theme));
+      drawLogo(); toast('New logo style generated');
+    });
+    $('#logoDownload').addEventListener('click', () => {
+      const name = ($('#logoName').value || 'craftora-logo').trim().replace(/\s+/g, '-').toLowerCase();
+      downloadURI(logoCanvas.toDataURL('image/png'), name + '-logo.png');
+      toast('Logo downloaded as PNG');
+    });
+    drawLogo();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawLogo());
+
+    /* ================= PHOTO EDITOR ================= */
+    const photoCanvas = $('#photoCanvas'), pctx = photoCanvas.getContext('2d');
+    let photoImg = null;
+    function drawPhotoPlaceholder(){
+      const ctx = pctx, W = photoCanvas.width, H = photoCanvas.height;
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#a18cd1'); g.addColorStop(1, '#fbc2eb');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      ctx.beginPath(); ctx.arc(W * .32, H * .36, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(W * .12, H * .82); ctx.lineTo(W * .42, H * .5); ctx.lineTo(W * .58, H * .68); ctx.lineTo(W * .7, H * .56); ctx.lineTo(W * .88, H * .82);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#4a148c'; ctx.textAlign = 'center';
+      ctx.font = '600 26px Poppins, sans-serif';
+      ctx.fillText('Upload a photo to start editing', W/2, H * .93);
+    }
+    function currentFilter(){
+      return 'brightness(' + $('#fBright').value + '%) contrast(' + $('#fContrast').value + '%) saturate(' + $('#fSat').value +
+        '%) grayscale(' + $('#fGray').value + '%) sepia(' + $('#fSepia').value + '%) blur(' + $('#fBlur').value + 'px)';
+    }
+    function drawPhoto(){
+      const ctx = pctx, W = photoCanvas.width, H = photoCanvas.height;
+      ctx.save(); ctx.filter = 'none'; ctx.clearRect(0, 0, W, H);
+      if (!photoImg){ ctx.restore(); drawPhotoPlaceholder(); return; }
+      const scale = Math.min(W / photoImg.width, H / photoImg.height);
+      const w = photoImg.width * scale, h = photoImg.height * scale;
+      ctx.fillStyle = '#111118'; ctx.fillRect(0, 0, W, H);
+      ctx.filter = currentFilter();
+      ctx.drawImage(photoImg, (W - w)/2, (H - h)/2, w, h);
+      ctx.restore();
+    }
+    function syncFilterLabels(){
+      $('#vBright').textContent = $('#fBright').value + '%';
+      $('#vContrast').textContent = $('#fContrast').value + '%';
+      $('#vSat').textContent = $('#fSat').value + '%';
+      $('#vGray').textContent = $('#fGray').value + '%';
+      $('#vSepia').textContent = $('#fSepia').value + '%';
+      $('#vBlur').textContent = $('#fBlur').value + 'px';
+    }
+    ['fBright','fContrast','fSat','fGray','fSepia','fBlur'].forEach(id =>
+      $('#' + id).addEventListener('input', () => { syncFilterLabels(); drawPhoto(); }));
+    const FILTER_PRESETS = {
+      normal:  { b:100, c:100, s:100, g:0,  se:0,  bl:0 },
+      vivid:   { b:106, c:112, s:165, g:0,  se:0,  bl:0 },
+      warm:    { b:108, c:102, s:118, g:0,  se:32, bl:0 },
+      cool:    { b:102, c:106, s:92,  g:0,  se:0,  bl:0 },
+      mono:    { b:104, c:112, s:0,   g:100,se:0,  bl:0 },
+      vintage: { b:110, c:88,  s:72,  g:0,  se:55, bl:0 }
+    };
+    $$('#filterPresets [data-filter]').forEach(btn => btn.addEventListener('click', () => {
+      const p = FILTER_PRESETS[btn.dataset.filter];
+      $('#fBright').value = p.b; $('#fContrast').value = p.c; $('#fSat').value = p.s;
+      $('#fGray').value = p.g; $('#fSepia').value = p.se; $('#fBlur').value = p.bl;
+      syncFilterLabels(); drawPhoto();
+      toast('Filter applied: ' + btn.textContent);
+    }));
+    $('#photoUpload').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => { photoImg = img; drawPhoto(); toast('Photo loaded — adjust the sliders to edit it'); };
+      img.src = URL.createObjectURL(f);
+      e.target.value = '';
+    });
+    $('#photoDownload').addEventListener('click', () => {
+      if (!photoImg){ toast('Upload a photo first'); return; }
+      const out = document.createElement('canvas');
+      out.width = photoImg.width; out.height = photoImg.height;
+      const octx = out.getContext('2d');
+      octx.filter = currentFilter();
+      octx.drawImage(photoImg, 0, 0);
+      downloadURI(out.toDataURL('image/png'), 'craftora-edited-photo.png');
+      toast('Edited photo downloaded');
+    });
+    drawPhotoPlaceholder();
+
+    /* ================= COLOR PALETTE ================= */
+    let palette = [];
+    function hslToHex(h, s, l){
+      s /= 100; l /= 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      const to = x => Math.round(x * 255).toString(16).padStart(2, '0');
+      return ('#' + to(f(0)) + to(f(8)) + to(f(4))).toUpperCase();
+    }
+    function genPalette(){
+      const base = Math.floor(Math.random() * 360);
+      const schemes = [
+        [0, 32, 58, 178, 215], [0, 28, 52, 84, 160], [0, 40, 80, 120, 200],
+        [0, 18, 145, 190, 235], [0, 45, 90, 270, 315]
+      ];
+      const offs = schemes[Math.floor(Math.random() * schemes.length)];
+      const sats = [72, 62, 82, 58, 68], lights = [56, 68, 44, 62, 50];
+      palette = offs.map((o, i) => hslToHex((base + o) % 360, sats[i], lights[i]));
+      const row = $('#paletteRow'); row.innerHTML = '';
+      palette.forEach(hex => {
+        const b = document.createElement('button');
+        b.className = 'pal-swatch'; b.type = 'button'; b.style.background = hex;
+        b.innerHTML = '<span>' + hex + '</span>';
+        b.setAttribute('aria-label', 'Copy color ' + hex);
+        b.addEventListener('click', () => copyText(hex, 'Copied ' + hex));
+        row.appendChild(b);
+      });
+    }
+    function copyText(text, msg){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => toast(text));
+      } else toast(text);
+    }
+    $('#paletteBtn').addEventListener('click', genPalette);
+    $('#paletteCopy').addEventListener('click', () => copyText(palette.join('  '), 'Palette copied: ' + palette.join(' ')));
+    genPalette();
+    </script>
+  </body>
+</html>
